@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght=0,300..800;1,300..800&family=Inter:ital,wght=0,300..800;1,300..800&family=JetBrains+Mono:ital,wght=0,100..800;1,100..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer utilities {
+  /* Premium Artistic Flair Glassmorphism matching PDF dark gold/bronze theme */
+  .glass-card {
+    background: rgba(22, 18, 15, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(226, 184, 87, 0.15);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  }
+
+  .glass-nav {
+    background: rgba(13, 10, 8, 0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(226, 184, 87, 0.08);
+  }
+
+  .glass-card-hover {
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .glass-card-hover:hover {
+    background: rgba(30, 24, 20, 0.95);
+    border-color: rgba(226, 184, 87, 0.4);
+    transform: translateY(-6px) scale(1.015);
+    box-shadow: 0 25px 50px -12px rgba(226, 184, 87, 0.2), 
+                0 0 35px -5px rgba(212, 175, 55, 0.12);
+  }
+
+  /* Custom Grid for premium layout spacing with subtle bronze dots */
+  .grid-dots {
+    background-image: radial-gradient(rgba(226, 184, 87, 0.04) 1.2px, transparent 1.2px);
+    background-size: 32px 32px;
+  }
+
+  /* Text glow and neon gradients styled to deep luxurious gold */
+  .text-neon-glow {
+    text-shadow: 0 0 20px rgba(226, 184, 87, 0.15);
+  }
+
+  .bg-gradient-neon {
+    background: linear-gradient(135deg, #E2B857 0%, #CCA43B 100%);
+  }
+
+  .border-gradient-neon {
+    border-image: linear-gradient(to right, #E2B857, #CCA43B) 1;
+  }
+
+  /* Clean, efficient scroll and document setup to prevent double scrollbars */
+  html {
+    margin: 0;
+    padding: 0;
+    background-color: #0D0A08;
+    color: #EAE6DF;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    height: auto !important;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #0D0A08;
+    color: #EAE6DF;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  /* Crawling and floating elements */
+  .floating-orb {
+    filter: blur(80px);
+    opacity: 0.35;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  /* Vertical text side decoration from the theme */
+  .theme-decoration-text {
+    writing-mode: vertical-rl;
+  }
+
+  /* Selection style */
+  ::selection {
+    background: rgba(226, 184, 87, 0.25);
+    color: #FFFFFF;
+  }
+
+  /* Haptic Touch hover helpers */
+  .haptic-hover {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .haptic-hover:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 15px 30px -5px rgba(226, 184, 87, 0.25), 0 5px 15px -3px rgba(212, 175, 55, 0.15);
+  }
+
+  .haptic-hover:active {
+    transform: translateY(-1px) scale(0.98);
+  }
+
+  /* Animated Floating Background Orbs keyframes */
+  .animate-float-blob-1 {
+    animation: floatBlob1 22s ease-in-out infinite alternate;
+  }
+
+  .animate-float-blob-2 {
+    animation: floatBlob2 26s ease-in-out infinite alternate;
+  }
+
+  /* Elegant Heading and Text reveal animations */
+  .animate-heading-reveal {
+    animation: headingReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+@keyframes floatBlob1 {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate(60px, -40px) scale(1.15) rotate(90deg);
+  }
+  100% {
+    transform: translate(-30px, 30px) scale(0.9) rotate(180deg);
+  }
+}
+
+@keyframes floatBlob2 {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate(-50px, 60px) scale(0.9) rotate(-90deg);
+  }
+  100% {
+    transform: translate(40px, -20px) scale(1.2) rotate(-180deg);
+  }
+}
+
+@keyframes headingReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Unified clean scrollbar */
+html::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+html::-webkit-scrollbar-track {
+  background: #0D0A08;
+}
+html::-webkit-scrollbar-thumb {
+  background: #2A211B;
+  border-radius: 9999px;
+  border: 2px solid #0D0A08;
+}
+html::-webkit-scrollbar-thumb:hover {
+  background: #3F332B;
+}
