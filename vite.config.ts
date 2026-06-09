@@ -1,14 +1,28 @@
-import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { defineConfig } from "vite";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import viteReact from "@vitejs/plugin-react";
+import { nitro } from "nitro/vite";
+import tailwindcss from "@tailwindcss/vite";
+import tsConfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
-  tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts
-    server: { entry: "server" },
-  },
-  vite: {
-    // This overrides Lovable's default Cloudflare preset and forces it to compile for Vercel
-    nitro: {
+  plugins: [
+    tanstackStart({
+      server: {
+        entry: "server",
+      },
+    }),
+    nitro({
       preset: "vercel",
+    }),
+    viteReact(),
+    tailwindcss(),
+    tsConfigPaths(),
+  ],
+  resolve: {
+    alias: {
+      "@": "/src",
     },
+    dedupe: ["react", "react-dom", "@tanstack/react-router"],
   },
 });
