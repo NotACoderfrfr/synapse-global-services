@@ -1,6 +1,0 @@
-{
-  "name": "Synapse Global Services",
-  "description": "Elite executive career accelerator for technical leaders bridging the gap from technical expertise to global boardroom influence.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

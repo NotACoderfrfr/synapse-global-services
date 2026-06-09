@@ -1,0 +1,150 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Synapse Global Services - Premium Executive Dark Theme */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-obsidian: var(--obsidian);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-elevated: var(--charcoal-elevated);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-glow: var(--gold-glow);
+  --color-bronze: var(--bronze);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-display: "Fraunces", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --shadow-gold-glow: 0 0 40px -8px color-mix(in oklab, var(--gold) 45%, transparent);
+  --shadow-elevated: 0 30px 80px -30px oklch(0 0 0 / 0.7);
+
+  --gradient-gold: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+  --gradient-radial-gold: radial-gradient(circle at center, color-mix(in oklab, var(--gold) 35%, transparent) 0%, transparent 70%);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Core palette */
+  --obsidian: oklch(0.14 0.008 60);          /* #0D0A08 pure obsidian */
+  --charcoal: oklch(0.19 0.01 60);            /* #16120F rich charcoal */
+  --charcoal-elevated: oklch(0.23 0.012 60);
+  --gold: oklch(0.78 0.13 80);                /* #E2B857 warm dark gold */
+  --gold-deep: oklch(0.72 0.13 78);           /* #CCA43B bronze gold */
+  --gold-glow: oklch(0.85 0.14 82);
+  --bronze: oklch(0.55 0.09 60);
+
+  --background: var(--obsidian);
+  --foreground: oklch(0.96 0.01 80);
+
+  --card: var(--charcoal);
+  --card-foreground: oklch(0.96 0.01 80);
+  --popover: var(--charcoal-elevated);
+  --popover-foreground: oklch(0.96 0.01 80);
+
+  --primary: var(--gold);
+  --primary-foreground: var(--obsidian);
+  --secondary: var(--charcoal-elevated);
+  --secondary-foreground: oklch(0.96 0.01 80);
+  --muted: var(--charcoal);
+  --muted-foreground: oklch(0.65 0.015 70);
+  --accent: var(--gold-deep);
+  --accent-foreground: var(--obsidian);
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  --border: oklch(1 0 0 / 8%);
+  --border-subtle: oklch(1 0 0 / 4%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: var(--gold);
+}
+
+.dark {
+  /* same as root - design is dark-first */
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-weight: 500;
+  }
+}
+
+@utility text-gold-gradient {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility glass-panel {
+  background: color-mix(in oklab, var(--charcoal) 55%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid color-mix(in oklab, var(--gold) 12%, transparent);
+}
+
+@utility glow-orb {
+  position: absolute;
+  border-radius: 9999px;
+  background: var(--gradient-radial-gold);
+  filter: blur(60px);
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+@utility hairline {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--gold) 40%, transparent),
+    transparent
+  );
+  height: 1px;
+}
